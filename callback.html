@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign-in callback</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>Finishing sign-in…</h1><p id="msg" class="muted">Handing the sign-in back to the uploader on your computer.</p>
+<script>
+// TikTok requires an HTTPS redirect, so it sends the sign-in code here; this page forwards it to the
+// uploader listening on the owner's own computer. Nothing is stored or sent anywhere else.
+const q = location.search;
+const p = new URLSearchParams(q);
+if (p.get("code") || p.get("error")) {
+  location.replace("http://localhost:8723/callback" + q);
+} else {
+  document.getElementById("msg").textContent = "No sign-in code in this link. Start the sign-in from the uploader.";
+}
+</script>
+</main></body></html>
